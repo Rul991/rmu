@@ -2,7 +2,7 @@
   "name": "rulmarkup",
   "displayName": "Rul MarkUp",
   "description": "Language support for Rul MarkUp (.rmu): syntax highlighting, snippets, formatting, diagnostics, completion, hover and go-to-definition.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "rul991",
   "author": "Rul991",
   "license": "MIT",

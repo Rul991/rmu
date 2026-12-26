@@ -11,23 +11,23 @@
     },
     "packages/cli": {
       "name": "@rulmarkup/cli",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "bin": {
         "rmu": "dist/index.js",
       },
       "dependencies": {
-        "@rulmarkup/core": "1.0.1",
+        "@rulmarkup/core": "1.0.2",
       },
     },
     "packages/core": {
       "name": "@rulmarkup/core",
-      "version": "1.0.1",
+      "version": "1.0.2",
     },
     "packages/lsp": {
       "name": "@rulmarkup/lsp",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "dependencies": {
-        "@rulmarkup/core": "1.0.1",
+        "@rulmarkup/core": "1.0.2",
         "typescript": "5.9.3",
         "vscode-languageserver": "^9.0.1",
         "vscode-languageserver-textdocument": "^1.0.12",
@@ -35,7 +35,7 @@
     },
     "packages/vscode": {
       "name": "rulmarkup",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "dependencies": {
         "vscode-languageclient": "^9.0.1",
       },

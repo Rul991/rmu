@@ -1,6 +1,6 @@
 {
   "name": "@rulmarkup/cli",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Rul MarkUp CLI — compile, render, check and format .rmu templates.",
   "license": "MIT",
   "author": "Rul991",
@@ -41,7 +41,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@rulmarkup/core": "1.0.1"
+    "@rulmarkup/core": "1.0.2"
   },
   "scripts": {
     "build": "bun build ./src/index.ts --outdir ./dist --target node --format esm",

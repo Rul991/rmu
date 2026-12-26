@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 — 2026-12-27
+
+### Fixed
+
+- Conditional mixins no longer add a trailing newline, so inline mixin calls keep surrounding text on one line.
+
 ## 1.0.1 — 2026-12-27
 
 ### Fixed
