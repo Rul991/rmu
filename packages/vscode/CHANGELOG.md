@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-27
+
+### Fixed
+
+- Local declarations inside functions and mixin `<js>` blocks are no longer treated as module exports, fixing false `duplicate-symbol` diagnostics in files that import helpers.
+
 ## 1.0.0 — 2026-12-26
 
 First stable release.

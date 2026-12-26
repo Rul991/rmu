@@ -2,6 +2,12 @@
 
 All notable changes to Rul MarkUp are documented here.
 
+## 1.0.1 — 2026-12-27
+
+### Fixed
+
+- `@rulmarkup/core`: only declarations at the top level of top-level `<js>` blocks become file symbols. Local `const`/`let`/`var`/`function`/`class` declarations inside functions, blocks and mixin `<js>` bodies no longer leak into module exports or trigger false `duplicate-symbol` diagnostics when two files use the same local name.
+
 ## 1.0.0 — 2026-12-26
 
 First stable release.

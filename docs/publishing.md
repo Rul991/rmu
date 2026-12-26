@@ -1,6 +1,6 @@
 # Publishing and release checklist
 
-This checklist covers release 1.0.0. Publishing requires maintainer credentials for npm and the VS Code Marketplace; nothing is published without those secrets.
+This checklist covers release 1.0.1. Publishing requires maintainer credentials for npm and the VS Code Marketplace; nothing is published without those secrets.
 
 ## 1. Pre-flight
 
@@ -26,18 +26,18 @@ bun run pack
 The command builds every package and writes:
 
 ```text
-release/rulmarkup-core-1.0.0.tgz
-release/rulmarkup-cli-1.0.0.tgz
-release/rulmarkup-lsp-1.0.0.tgz
-release/rulmarkup-vscode-1.0.0.vsix
+release/rulmarkup-core-1.0.1.tgz
+release/rulmarkup-cli-1.0.1.tgz
+release/rulmarkup-lsp-1.0.1.tgz
+release/rulmarkup-vscode-1.0.1.vsix
 ```
 
 Inspect an npm tarball before publishing:
 
 ```bash
-tar -tzf release/rulmarkup-core-1.0.0.tgz
-tar -tzf release/rulmarkup-cli-1.0.0.tgz    # must contain dist/index.js with shebang
-tar -tzf release/rulmarkup-lsp-1.0.0.tgz
+tar -tzf release/rulmarkup-core-1.0.1.tgz
+tar -tzf release/rulmarkup-cli-1.0.1.tgz    # must contain dist/index.js with shebang
+tar -tzf release/rulmarkup-lsp-1.0.1.tgz
 ```
 
 The VS Code package includes `dist/extension.js`, `dist/server.js`, `dist/typescript/`, `README.md`, `CHANGELOG.md`, `LICENSE.txt`, syntaxes, snippets, language config and images.
@@ -48,7 +48,7 @@ The workflow uses **npm trusted publishing (OIDC)** instead of a long-lived `NPM
 
 ### First publish (one-time bootstrap)
 
-npm only lets you configure a trusted publisher for a package that already exists, so the first `1.0.0` publish for each package must be done manually while logged in:
+npm only lets you configure a trusted publisher for a package that already exists, so the initial `1.0.0` publish for each package was done manually while logged in:
 
 ```bash
 npm login --registry=https://registry.npmjs.org
@@ -60,7 +60,7 @@ npm publish ./release/rulmarkup-lsp-1.0.0.tgz --access public
 
 The packages already declare `repository.url` as `https://github.com/Rul991/rmu.git`, which matches the GitHub repository required by npm OIDC publishing.
 
-The tag workflow skips any `@rulmarkup/*` version that already exists in the registry, so pushing `v1.0.0` after this bootstrap will not try to publish `1.0.0` twice.
+The tag workflow skips any `@rulmarkup/*` version that already exists in the registry, so pushing `v1.0.0` after this bootstrap will not try to publish `1.0.0` twice. Later releases, including `1.0.1`, publish through trusted publishing on tag push.
 
 After the first publish, open each package on npmjs.com, go to **Settings → Trusted publishing**, choose **GitHub Actions**, and enter:
 
@@ -92,14 +92,14 @@ Create a Personal Access Token for the Marketplace publisher `rul991`, then log 
 ```bash
 cd packages/vscode
 ./node_modules/.bin/vsce login rul991
-./node_modules/.bin/vsce publish --packagePath ../../release/rulmarkup-vscode-1.0.0.vsix
-# Or: ./node_modules/.bin/vsce publish --packagePath ../../release/rulmarkup-vscode-1.0.0.vsix --pat "$VSCE_PAT"
+./node_modules/.bin/vsce publish --packagePath ../../release/rulmarkup-vscode-1.0.1.vsix
+# Or: ./node_modules/.bin/vsce publish --packagePath ../../release/rulmarkup-vscode-1.0.1.vsix --pat "$VSCE_PAT"
 ```
 
 Install the resulting VSIX locally first if you want to check it:
 
 ```bash
-code --install-extension release/rulmarkup-vscode-1.0.0.vsix
+code --install-extension release/rulmarkup-vscode-1.0.1.vsix
 code --uninstall-extension rul991.rulmarkup
 ```
 
@@ -110,13 +110,13 @@ Create the `Rul991/rmu` repository on GitHub, then push `main` and the release t
 ```bash
 git remote add origin https://github.com/Rul991/rmu.git   # once, if needed
 git push -u origin main
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.0.1
+git push origin v1.0.1
 ```
 
 `.github/workflows/release.yml` builds, checks and packages artifacts on a `v*` tag. The npm job uses GitHub OIDC (`id-token: write`) and trusted publishing, with no `NPM_TOKEN`. The VS Code job publishes with the `VSCE_PAT` secret when it is configured. Without `VSCE_PAT` it only builds and uploads workflow artifacts, so manual `workflow_dispatch` runs are safe.
 
-The workflow checks that `v1.0.0` matches `package.json` version `1.0.0`. Create the GitHub Release from the tag and attach the artifacts if you do not rely on the workflow upload.
+The workflow checks that `v1.0.1` matches `package.json` version `1.0.1`. Create the GitHub Release from the tag and attach the artifacts if you do not rely on the workflow upload.
 
 ## Version bump checklist
 

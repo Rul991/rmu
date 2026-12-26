@@ -17,7 +17,7 @@ import { renderCommand } from "./commands/render";
 import { loadConfig } from "./config";
 import { sourceForError } from "./files";
 
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 
 const USAGE = `rmu ${VERSION} — Rul MarkUp compiler
 
