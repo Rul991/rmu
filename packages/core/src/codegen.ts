@@ -453,12 +453,21 @@ class CodeGenerator {
     return out;
   }
 
-  private fnSource(params: string[], body: () => void, kind: "render" | "plain"): string {
+  private fnSource(
+    params: string[],
+    body: () => void,
+    kind: "render" | "plain",
+    trimTrailingNewline = false,
+  ): string {
     const inner = this.capture(() => {
       if (kind === "render") this.line(`let ${OUT} = "";`);
       body();
       this.flush();
-      if (kind === "render") this.line(`return ${OUT};`);
+      if (kind === "render") {
+        this.line(
+          trimTrailingNewline ? `return ${OUT}.replace(/\\n$/, "");` : `return ${OUT};`,
+        );
+      }
     });
     const head = `${this.isAsync ? "async " : ""}(${params.join(", ")}) => {`;
     return [head, ...inner.map((line) => (line === "" ? "" : `  ${line}`)), "}"].join("\n");
@@ -531,6 +540,7 @@ class CodeGenerator {
         this.children(node.body);
       },
       "render",
+      true,
     );
 
     this.stmtMultiline(`const ${node.name} = ${source};`);

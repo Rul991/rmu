@@ -46,4 +46,19 @@ describe("mixin layout", () => {
     expect(render('<import path="./base.rmu" />\n#{A}')).toBe("1");
     expect(render('<b>x</b>\n<import path="./base.rmu" />')).toBe("<b>x</b>\n");
   });
+
+  it("conditional mixins stay inline without a trailing newline", () => {
+    const src =
+      '!<+link user={user} />!\n<mixin name="link" args="user">\n    <if cond={user.username}>\n        <b>#{user.name}</b>\n    </if>\n    <else>\n        <i>#{user.name}</i>\n    </else>\n</mixin>';
+    expect(render(src, { user: { username: "u", name: "товарищ" } })).toBe(
+      "!<b>товарищ</b>!\n",
+    );
+    expect(render(src, { user: { name: "товарищ" } })).toBe("!<i>товарищ</i>!\n");
+  });
+
+  it("loop mixins drop only the final trailing newline", () => {
+    const src =
+      '<ul><+list items={items} /></ul>\n<mixin name="list" args="items">\n    <each of={items} as="item">\n        <li>#{item}</li>\n    </each>\n</mixin>';
+    expect(render(src, { items: [1, 2] })).toBe("<ul><li>1</li>\n<li>2</li></ul>\n");
+  });
 });
