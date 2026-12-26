@@ -42,23 +42,24 @@ jobs:
     needs: build
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: release-artifacts
           path: release
-      - uses: actions/setup-node@v4
+      # Trusted publishing needs Node >= 22.14 and npm >= 11.5.1.
+      - uses: actions/setup-node@v6
         with:
-          node-version: "20"
+          node-version: "24"
           registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+      - name: Check npm version
+        run: npm --version
       - name: Publish @rulmarkup/core, @rulmarkup/cli, @rulmarkup/lsp
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          if [ -z "${NODE_AUTH_TOKEN}" ]; then
-            echo "NPM_TOKEN is not configured; skipping npm publish"
-            exit 0
-          fi
           for pkg in core cli lsp; do
             npm publish "release/rulmarkup-${pkg}-"*.tgz --access public
           done
