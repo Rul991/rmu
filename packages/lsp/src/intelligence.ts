@@ -13,7 +13,7 @@ import {
   type ResolvedProgram,
   type SymbolBinding,
   walk,
-} from "@rmu/core";
+} from "@rulmarkup/core";
 import { type Analysis, type RmuContext, wordAt } from "./analysis";
 import { jsCompletionsFor, jsDefinitionFor, jsHoverFor } from "./js-service";
 import {

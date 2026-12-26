@@ -1,4 +1,4 @@
-import { formatSource, type FormatOptions } from "@rmu/core";
+import { formatSource, type FormatOptions } from "@rulmarkup/core";
 
 /**
  * Pure document-formatting logic (SPEC.md §9.5, phase 6). Kept free of

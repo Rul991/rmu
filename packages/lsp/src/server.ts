@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { formatSource, isRmuError, parse, type CompileOptions, type RmuError } from "@rmu/core";
+import { formatSource, isRmuError, parse, type CompileOptions, type RmuError } from "@rulmarkup/core";
 import {
   type CompletionParams,
   type DefinitionParams,
@@ -24,7 +24,7 @@ import { completionsFor, definitionFor, hoverFor } from "./intelligence";
 import { jsDiagnosticsFor, removeJsDocument, setJsServiceEnabled } from "./js-service";
 
 /**
-* @rmu/lsp — SPEC.md §9.5.
+* @rulmarkup/lsp — SPEC.md §9.5.
 * Phase 6: textDocument/formatting. Phase 7: diagnostics (parse immediate,
 * semantic debounced), completion, hover, definition, watched files.
 *

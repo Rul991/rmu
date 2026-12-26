@@ -12,7 +12,7 @@
  */
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { formatRmuError, generateCode, isRmuError, parse, render, tokenize } from "@rmu/core";
+import { formatRmuError, generateCode, isRmuError, parse, render, tokenize } from "@rulmarkup/core";
 
 const USAGE = `rmu play — inspect a template
 

@@ -3,15 +3,15 @@
 Rul MarkUp (`.rmu`) is an HTML-like templating language that compiles templates into plain JavaScript functions. You keep regular HTML syntax and Emmet habits, then add mixins, imports, loops, conditionals and inline JavaScript. Compiled templates are ordinary functions with no framework runtime to ship. A CLI, a language server and a VS Code extension share the same compiler, so the terminal and editor agree about syntax, types and errors.
 
 - **HTML-first syntax.** Tags, attributes and void elements look like HTML, and Emmet works in VS Code. Mixins, `<each>`, `<if>`, `<js>` and `<import>` extend the markup only where you need logic.
-- **Plain JavaScript output.** `compile()` and `render()` return a render function. `rmu compile` writes static HTML, while `rmu compile --js` emits an ES module that imports the runtime from `@rmu/core`.
+- **Plain JavaScript output.** `compile()` and `render()` return a render function. `rmu compile` writes static HTML, while `rmu compile --js` emits an ES module that imports the runtime from `@rulmarkup/core`.
 - **Typed editor support.** An embedded TypeScript Language Service powers completion, hover, Go to Definition and diagnostics inside `<js>` blocks and `{}` / `#{}` / `!{}` expressions. Types flow through RMU imports, and `<each>` / `<for>` loop variables are inferred from their source.
 - **Mixin-aware completion.** After `<+`, the language server suggests every mixin in scope. Accepting a suggestion inserts required arguments, turns mixins with `<block />` into paired tags, and creates named `<block name="…">` slots automatically.
-- **Small core.** `@rmu/core` has no npm dependencies. The published CLI is a self-contained ESM bundle for Node 20+.
+- **Small core.** `@rulmarkup/core` has no npm dependencies. The published CLI is a self-contained ESM bundle for Node 20+.
 - **Measured batch speed.** On Bun 1.4.5 / linux-x64, the benchmark compiled 1000 `.rmu` files in 491 ms (~2035 files/s), ran 2000 `renderSync` calls in 331 ms (~6048 ops/s), and 2000 formatter passes in 92 ms (~21 685 ops/s). Run `bun run bench` on your machine.
 - **Tested across layers.** 270 Bun tests cover the lexer, parser, resolver, runtime, formatters, CLI and LSP protocol, plus TextMate grammar snapshots and a VS Code extension-host E2E suite.
 
 ```ts
-import { renderSync } from "@rmu/core";
+import { renderSync } from "@rulmarkup/core";
 
 renderSync("<p>Hello, #{name}!</p>", { name: "Ann" });
 //=> "<p>Hello, Ann!</p>"
@@ -36,12 +36,12 @@ Requirements: Bun 1.4+ for development and tests, or Node 20+ to run published p
 ### Use the core library
 
 ```bash
-bun add @rmu/core
-# or: npm install @rmu/core
+bun add @rulmarkup/core
+# or: npm install @rulmarkup/core
 ```
 
 ```ts
-import { compile, renderSync } from "@rmu/core";
+import { compile, renderSync } from "@rulmarkup/core";
 
 const html = renderSync("<ul><each of={items}><li>#{el}</li></each></ul>", {
   items: ["one", "two"],
@@ -55,8 +55,8 @@ console.log(await render({ name: "Ann" }));
 ### Use the CLI
 
 ```bash
-bunx @rmu/cli render index.rmu --data data.json
-npx @rmu/cli compile src/ --out dist
+bunx @rulmarkup/cli render index.rmu --data data.json
+npx @rulmarkup/cli compile src/ --out dist
 ```
 
 ### Work from a clone
@@ -77,7 +77,7 @@ rmu check   <paths...>
 rmu fmt     <paths...> [--check] [--line-width 100]
 ```
 
-- `compile` writes HTML by default. `--js` emits an ES module that default-exports a render function and imports `runtime` from `@rmu/core`. Output paths keep their position relative to the current directory inside `--out`.
+- `compile` writes HTML by default. `--js` emits an ES module that default-exports a render function and imports `runtime` from `@rulmarkup/core`. Output paths keep their position relative to the current directory inside `--out`.
 - `rulmarkup.config.ts`, `.mjs` or `.js` is read from the input file's directory upward. It can set `root`, `format`, `indent`, `lineWidth`, `out` and `data`; command-line flags override it.
 - Directories are walked recursively for `.rmu` files. Files are processed with a bounded promise pool (`--concurrency`, default: CPU count).
 - Exit codes: `0` success, `1` diagnostics, `2` I/O or usage.
@@ -154,7 +154,7 @@ Settings:
 
 ## API
 
-`@rmu/core` exports the compiler pipeline and formatters:
+`@rulmarkup/core` exports the compiler pipeline and formatters:
 
 ```ts
 import {
@@ -165,7 +165,7 @@ import {
   generate, generateCode, generateModule,
   formatSource, formatHtml,
   RmuError, isRmuError, formatRmuError,
-} from "@rmu/core";
+} from "@rulmarkup/core";
 ```
 
 `CompileOptions` accepts `root`, `filename`, `format` (`"preserve"` or `"pretty"`) and `indent` (0 to 16, default 4). Templates are trusted code: the compiler builds functions with `new Function` and evaluates expressions with `with (data || {})`.
@@ -189,9 +189,9 @@ bun run pack                # release/ tarballs and VSIX
 ## Project layout
 
 ```text
-packages/core/    @rmu/core        — lexer, parser, resolver, codegen, runtime, formatters
-packages/cli/     @rmu/cli         — rmu compile, render, check and fmt
-packages/lsp/     @rmu/lsp         — language server and TypeScript integration
+packages/core/    @rulmarkup/core        — lexer, parser, resolver, codegen, runtime, formatters
+packages/cli/     @rulmarkup/cli         — rmu compile, render, check and fmt
+packages/lsp/     @rulmarkup/lsp         — language server and TypeScript integration
 packages/vscode/  rulmarkup-vscode — grammar, snippets, config, auto-close, LSP client
 scripts/          build.ts, bench.ts, pack.ts, play.ts, smoke.ts
 examples/         locales/ and phase2/ demos

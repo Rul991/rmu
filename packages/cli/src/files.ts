@@ -3,7 +3,7 @@ import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { availableParallelism } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { RmuError, formatRmuError, isRmuError } from "@rmu/core";
+import { RmuError, formatRmuError, isRmuError } from "@rulmarkup/core";
 
 export async function readText(path: string): Promise<string> {
   try {

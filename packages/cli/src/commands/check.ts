@@ -1,4 +1,4 @@
-import { compile } from "@rmu/core";
+import { compile } from "@rulmarkup/core";
 import type { ParsedArgs } from "../args";
 import { numberFlag } from "../args";
 import type { ConfigContext } from "../config";

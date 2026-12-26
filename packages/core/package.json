@@ -1,5 +1,5 @@
 {
-  "name": "@rmu/core",
+  "name": "@rulmarkup/core",
   "version": "1.0.0",
   "description": "Rul MarkUp (.rmu) compiler core: lexer, parser, resolver, codegen, runtime, formatter.",
   "license": "MIT",

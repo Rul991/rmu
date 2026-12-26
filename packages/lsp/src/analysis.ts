@@ -4,7 +4,7 @@ import {
   type CompileOptions,
   type ResolvedProgram,
   type RmuError,
-} from "@rmu/core";
+} from "@rulmarkup/core";
 
 /**
 * Document analysis for the LSP (SPEC.md §9.5): parse diagnostics are cheap and

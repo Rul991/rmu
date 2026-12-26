@@ -1,4 +1,4 @@
-import { formatRmuError, isRmuError, render } from "@rmu/core";
+import { formatRmuError, isRmuError, render } from "@rulmarkup/core";
 import { type ParsedArgs, stringFlag } from "../args";
 import type { ConfigContext } from "../config";
 import { expandPaths, readJson, readText, sourceForError } from "../files";

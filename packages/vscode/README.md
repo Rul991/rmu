@@ -42,7 +42,7 @@ Project configuration can also live in `rulmarkup.config.ts`, `.js` or `.mjs` wi
 </else>
 ```
 
-See `docs/guide.md` in the repository for the complete syntax reference. The compiler core is published as `@rmu/core`; the CLI is `@rmu/cli`.
+See `docs/guide.md` in the repository for the complete syntax reference. The compiler core is published as `@rulmarkup/core`; the CLI is `@rulmarkup/cli`.
 
 ## License
 

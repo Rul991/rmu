@@ -12,7 +12,7 @@ import { closingTagFor } from "./auto-close";
  * rulmarkup-vscode — SPEC.md §9.
  * Phase 5: grammar/snippets/Emmet/language config + dynamic auto-close.
  * Phase 6–7: formatting, diagnostics, completion, hover and definition through
- * the bundled @rmu/lsp server.
+ * the bundled @rulmarkup/lsp server.
  */
 
 let applying = false;

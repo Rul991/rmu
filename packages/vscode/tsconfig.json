@@ -3,7 +3,7 @@
   "compilerOptions": {
     "types": ["bun", "vscode"],
     "paths": {
-      "@rmu/core": ["../core/src/index.ts"]
+      "@rulmarkup/core": ["../core/src/index.ts"]
     }
   },
   "include": ["src/**/*.ts", "test/**/*.ts"]

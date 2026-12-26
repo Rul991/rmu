@@ -1,15 +1,15 @@
-# @rmu/cli
+# @rulmarkup/cli
 
 Command-line compiler for **Rul MarkUp** (`.rmu`). The published bundle is self-contained and runs on Node 20+ or Bun.
 
 ```bash
 # with bunx or npx, or after `bun link` as `rmu`
-bunx @rmu/cli render index.rmu --data data.json
-bunx @rmu/cli compile index.rmu --out dist
-bunx @rmu/cli compile src/ --out dist --format pretty
-bunx @rmu/cli compile index.rmu --js          # ES module using @rmu/core runtime
-bunx @rmu/cli check src/
-bunx @rmu/cli fmt src/ --check
+bunx @rulmarkup/cli render index.rmu --data data.json
+bunx @rulmarkup/cli compile index.rmu --out dist
+bunx @rulmarkup/cli compile src/ --out dist --format pretty
+bunx @rulmarkup/cli compile index.rmu --js          # ES module using @rulmarkup/core runtime
+bunx @rulmarkup/cli check src/
+bunx @rulmarkup/cli fmt src/ --check
 ```
 
 Flags:

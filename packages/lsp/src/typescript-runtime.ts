@@ -33,7 +33,7 @@ function candidates(): string[] {
     join(process.cwd(), "packages", "lsp"),
   ];
   for (const root of roots) {
-    // Packaged dist layout (both @rmu/lsp and the VS Code extension).
+    // Packaged dist layout (both @rulmarkup/lsp and the VS Code extension).
     out.push(join(root, "typescript", "typescript.js"));
     // Workspace / development layout.
     out.push(join(root, "node_modules", "typescript", "lib", "typescript.js"));

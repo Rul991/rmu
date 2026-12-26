@@ -2,9 +2,9 @@
 /**
  * Packages every publishable artifact into `release/` (phase 8):
  *
- *   release/rmu-core-<version>.tgz
- *   release/rmu-cli-<version>.tgz
- *   release/rmu-lsp-<version>.tgz
+ *   release/rulmarkup-core-<version>.tgz
+ *   release/rulmarkup-cli-<version>.tgz
+ *   release/rulmarkup-lsp-<version>.tgz
  *   release/rulmarkup-vscode-<version>.vsix
  *
  *   bun run pack
@@ -79,11 +79,11 @@ if (!noBuild) {
 await mkdir(outDir, { recursive: true });
 
 for (const name of ["core", "cli", "lsp"]) {
-  console.log(`packing @rmu/${name}…`);
+  console.log(`packing @rulmarkup/${name}…`);
   await run(
     [process.execPath, "pm", "pack", "--destination", outDir],
     join(repoRoot, "packages", name),
-    `pack @rmu/${name}`,
+    `pack @rulmarkup/${name}`,
   );
 }
 

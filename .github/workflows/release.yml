@@ -51,7 +51,7 @@ jobs:
         with:
           node-version: "20"
           registry-url: "https://registry.npmjs.org"
-      - name: Publish @rmu/core, @rmu/cli, @rmu/lsp
+      - name: Publish @rulmarkup/core, @rulmarkup/cli, @rulmarkup/lsp
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
@@ -60,7 +60,7 @@ jobs:
             exit 0
           fi
           for pkg in core cli lsp; do
-            npm publish "release/rmu-${pkg}-"*.tgz --access public
+            npm publish "release/rulmarkup-${pkg}-"*.tgz --access public
           done
 
   publish-vscode:

@@ -10,24 +10,24 @@
       },
     },
     "packages/cli": {
-      "name": "@rmu/cli",
+      "name": "@rulmarkup/cli",
       "version": "1.0.0",
       "bin": {
         "rmu": "dist/index.js",
       },
       "dependencies": {
-        "@rmu/core": "1.0.0",
+        "@rulmarkup/core": "1.0.0",
       },
     },
     "packages/core": {
-      "name": "@rmu/core",
+      "name": "@rulmarkup/core",
       "version": "1.0.0",
     },
     "packages/lsp": {
-      "name": "@rmu/lsp",
+      "name": "@rulmarkup/lsp",
       "version": "1.0.0",
       "dependencies": {
-        "@rmu/core": "1.0.0",
+        "@rulmarkup/core": "1.0.0",
         "typescript": "5.9.3",
         "vscode-languageserver": "^9.0.1",
         "vscode-languageserver-textdocument": "^1.0.12",
@@ -70,11 +70,11 @@
 
     "@azure/msal-node": ["@azure/msal-node@7.2.5", "http://localhost:4873/@azure/msal-node/-/msal-node-7.2.5.tgz", { "dependencies": { "@azure/msal-common": "16.18.1", "jsonwebtoken": "^9.0.3" } }, "sha512-DmgN4jTdXbxDY4z8L4rnwOPzEllidzKAH5ep5AlLPxejMPW1w42KxlGbyKpYdiDukopt0CKDnNKU9hPz47fd+g=="],
 
-    "@rmu/cli": ["@rmu/cli@workspace:packages/cli"],
+    "@rulmarkup/cli": ["@rulmarkup/cli@workspace:packages/cli"],
 
-    "@rmu/core": ["@rmu/core@workspace:packages/core"],
+    "@rulmarkup/core": ["@rulmarkup/core@workspace:packages/core"],
 
-    "@rmu/lsp": ["@rmu/lsp@workspace:packages/lsp"],
+    "@rulmarkup/lsp": ["@rulmarkup/lsp@workspace:packages/lsp"],
 
     "@types/bun": ["@types/bun@1.5.0", "http://localhost:4873/@types/bun/-/bun-1.5.0.tgz", { "dependencies": { "bun-types": "1.5.0" } }, "sha512-0M9ZFP/obsQnRCvch2JAtu4i4NOCs3Joij6C/vIeAnAql2Af90NZbgrFIOY/5KCZPQ0ModYyEfF6iCD95zsawQ=="],
 

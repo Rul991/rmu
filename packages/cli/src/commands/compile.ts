@@ -1,4 +1,4 @@
-import { type CompileOptions, generateModule, render } from "@rmu/core";
+import { type CompileOptions, generateModule, render } from "@rulmarkup/core";
 import { type ParsedArgs, boolFlag, numberFlag, stringFlag } from "../args";
 import type { ConfigContext } from "../config";
 import {

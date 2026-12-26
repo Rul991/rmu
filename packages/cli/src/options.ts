@@ -1,5 +1,5 @@
 import { dirname } from "node:path";
-import { type CompileOptions, type OutputFormat, RmuError } from "@rmu/core";
+import { type CompileOptions, type OutputFormat, RmuError } from "@rulmarkup/core";
 import { type ParsedArgs, numberFlag, stringFlag } from "./args";
 import type { ConfigContext } from "./config";
 

@@ -7,7 +7,7 @@ import {
   walk,
   type ProgramNode,
   type ResolvedModule,
-} from "@rmu/core";
+} from "@rulmarkup/core";
 import type * as ts from "typescript";
 import {
   type CompletionItem,

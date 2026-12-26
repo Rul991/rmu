@@ -15,7 +15,7 @@
 import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { formatSource, renderSync } from "@rmu/core";
+import { formatSource, renderSync } from "@rulmarkup/core";
 
 const repoRoot = join(import.meta.dirname, "..");
 const cliEntry = join(repoRoot, "packages", "cli", "src", "index.ts");

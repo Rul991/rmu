@@ -1,4 +1,4 @@
-import { formatSource } from "@rmu/core";
+import { formatSource } from "@rulmarkup/core";
 import type { ParsedArgs } from "../args";
 import { boolFlag, numberFlag } from "../args";
 import type { ConfigContext } from "../config";

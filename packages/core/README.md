@@ -1,14 +1,14 @@
-# @rmu/core
+# @rulmarkup/core
 
 Compiler core for **Rul MarkUp** (`.rmu`), an HTML-like templating language with mixins, inline JavaScript, conditionals, loops and imports.
 
 ```bash
-bun add @rmu/core
-# or: npm install @rmu/core
+bun add @rulmarkup/core
+# or: npm install @rulmarkup/core
 ```
 
 ```ts
-import { compile, renderSync } from "@rmu/core";
+import { compile, renderSync } from "@rulmarkup/core";
 
 const html = renderSync("<p>Hello, #{name}!</p>", { name: "Ann" });
 //=> "<p>Hello, Ann!</p>"

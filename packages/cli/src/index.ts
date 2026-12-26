@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
- * @rmu/cli — SPEC.md §8.
+ * @rulmarkup/cli — SPEC.md §8.
  *
  * Runs on Bun and on Node ≥ 20 (published as a self-contained ESM bundle, so
- * `bunx @rmu/cli …` / `npx @rmu/cli …` work without extra dependencies).
+ * `bunx @rulmarkup/cli …` / `npx @rulmarkup/cli …` work without extra dependencies).
  *
  * Exit codes: 0 success, 1 compilation/diagnostic errors, 2 I/O or usage.
  */
 import { dirname, resolve } from "node:path";
-import { formatRmuError, isRmuError } from "@rmu/core";
+import { formatRmuError, isRmuError } from "@rulmarkup/core";
 import { parseArgs } from "./args";
 import { checkCommand } from "./commands/check";
 import { compileCommand } from "./commands/compile";

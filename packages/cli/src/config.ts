@@ -1,7 +1,7 @@
 import { access } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { RmuError } from "@rmu/core";
+import { RmuError } from "@rulmarkup/core";
 
 /** `rulmarkup.config.ts` — SPEC.md §9.5, also used by the CLI. */
 export interface RmuConfig {

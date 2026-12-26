@@ -1,4 +1,4 @@
-# @rmu/lsp
+# @rulmarkup/lsp
 
 Language server for **Rul MarkUp** (`.rmu`). It runs standalone over stdio (`node dist/server.js`) or ships inside the VS Code extension.
 
@@ -8,7 +8,7 @@ Capabilities:
 - `textDocument/completion`: tags, constructs, construct attributes, mixin names with required-argument and block snippets, `ns.name` members, mixin parameters, import paths, and TypeScript-backed JavaScript completion inside `<js>` blocks and `{}` / `#{}` / `!{}` expressions. Completion is type-aware, including user objects, scope symbols, lib members, loop variables and types from RMU imports and re-exports.
 - `textDocument/hover`: constructs, attributes, mixins, bindings, MDN links for HTML tags, and TypeScript quick info inside `<js>` blocks and expressions.
 - `textDocument/definition`: mixin calls, imports, identifiers through re-exports, and local JS declarations inside `<js>` blocks and expressions.
-- `textDocument/formatting`: whole-document formatting through `@rmu/core`.
+- `textDocument/formatting`: whole-document formatting through `@rulmarkup/core`.
 - `workspace/didChangeWatchedFiles`: invalidates caches for `.rmu` changes.
 
 The TypeScript compiler runtime and its `lib.*.d.ts` files are copied into `dist/typescript/` at build time (`bun run build`), so the published package works offline without a `node_modules` directory.

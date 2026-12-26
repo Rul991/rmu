@@ -6,7 +6,7 @@
  *   bun run smoke
  */
 import { join } from "node:path";
-import { formatRmuError, isRmuError, render, renderSync } from "@rmu/core";
+import { formatRmuError, isRmuError, render, renderSync } from "@rulmarkup/core";
 
 const root = join(import.meta.dirname, "..");
 const phase2 = join(root, "examples", "phase2");

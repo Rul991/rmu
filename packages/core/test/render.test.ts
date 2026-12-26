@@ -210,7 +210,7 @@ describe("render: async detection", () => {
 
   it("generateModule emits an async module importing the shared runtime", () => {
     const code = generateModule(src);
-    expect(code).toContain('import { runtime as __rmu_rt } from "@rmu/core";');
+    expect(code).toContain('import { runtime as __rmu_rt } from "@rulmarkup/core";');
     expect(code).toContain("async function renderTemplate");
     expect(code).toContain("await render(data)");
   });

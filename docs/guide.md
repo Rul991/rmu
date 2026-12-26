@@ -202,7 +202,7 @@ error: Invalid expression 'a >=': Unexpected token ')'
 
 Common error codes: `unclosed-tag`, `mismatched-closing-tag`, `invalid-js`, `empty-expression`, `unknown-mixin`, `import-cycle`, `import-not-found`, `unknown-export`, `duplicate-symbol`, `unknown-argument`, `missing-argument`, `duplicate-block`, `block-outside-mixin`, `async-template`, `invalid-expression`, `runtime-error`, `invalid-option`.
 
-## API (`@rmu/core`)
+## API (`@rulmarkup/core`)
 
 ```ts
 import {
@@ -213,7 +213,7 @@ import {
   formatSource, formatHtml,
   parse, tokenize,
   RmuError, isRmuError, formatRmuError,
-} from "@rmu/core";
+} from "@rulmarkup/core";
 
 const html = renderSync("<p>#{name}</p>", { name: "Ann" });
 const fn = await compile("<p>#{name}</p>");
