@@ -1,0 +1,11 @@
+<js>
+    const double = (value) => {
+        const afterDotValue = 2
+        return value * afterDotValue
+    }
+
+    function pickFirst(arr) {
+        const index = 0
+        return arr[index]
+    }
+</js>

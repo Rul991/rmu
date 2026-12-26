@@ -63,6 +63,12 @@ describe("resolver: imports", () => {
     expect(render('<import path="./mid.rmu" /><import path="./base.rmu" />#{A}')).toBe("1");
   });
 
+  it("local declarations inside functions and mixin <js> blocks are not exported", () => {
+    expect(
+      render('<import path="./nested-js.rmu" /><+randomItem arr={["ok"]} />#{double(2)}'),
+    ).toBe("ok4");
+  });
+
   it("calls mixins through a namespace", () => {
     expect(render('<import path="./base.rmu" as="b" /><+b.hello />')).toBe("<b>hello</b>");
   });

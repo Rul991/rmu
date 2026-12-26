@@ -1,0 +1,8 @@
+<import path="./nested-decls.rmu" />
+
+<mixin name="randomItem" args="arr">
+    <js>
+        const index = Math.floor(Math.random() * arr.length)
+    </js>
+    #{arr[index]}
+</mixin>
