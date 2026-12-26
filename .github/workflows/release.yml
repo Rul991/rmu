@@ -67,7 +67,7 @@ jobs:
               echo "${name}@${version} already exists; skipping"
               continue
             fi
-            npm publish "release/rulmarkup-${pkg}-${version}.tgz" --access public
+            npm publish "./release/rulmarkup-${pkg}-${version}.tgz" --access public
           done
 
   publish-vscode:

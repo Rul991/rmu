@@ -53,9 +53,9 @@ npm only lets you configure a trusted publisher for a package that already exist
 ```bash
 npm login --registry=https://registry.npmjs.org
 npm whoami --registry=https://registry.npmjs.org
-npm publish release/rulmarkup-core-1.0.0.tgz --access public
-npm publish release/rulmarkup-cli-1.0.0.tgz --access public
-npm publish release/rulmarkup-lsp-1.0.0.tgz --access public
+npm publish ./release/rulmarkup-core-1.0.0.tgz --access public
+npm publish ./release/rulmarkup-cli-1.0.0.tgz --access public
+npm publish ./release/rulmarkup-lsp-1.0.0.tgz --access public
 ```
 
 The packages already declare `repository.url` as `https://github.com/Rul991/rmu.git`, which matches the GitHub repository required by npm OIDC publishing.
