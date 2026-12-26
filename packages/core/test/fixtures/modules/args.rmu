@@ -1,0 +1,3 @@
+<mixin name="pair" args="a, b = 2"><i>#{a}-#{b}</i></mixin>
+<mixin name="card" args="{ title, items = [] }, mod = ''"><section class="card #{mod}"><h2>#{title}</h2><each of={items} as="item"><p>#{item}</p></each></section></mixin>
+<mixin name="leak"><i>#{typeof local}</i></mixin>

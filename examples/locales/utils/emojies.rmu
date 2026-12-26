@@ -1,0 +1,8 @@
+// Re-exported transitively: emojies → functions → mixins → index (SPEC.md §4.9)
+<js>
+    const EMOJIES = {
+        fire: "🔥",
+        wave: "👋",
+        check: "✅",
+    }
+</js>

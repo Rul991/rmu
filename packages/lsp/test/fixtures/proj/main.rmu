@@ -1,0 +1,2 @@
+<import path="./lib.rmu" />
+<+greet who={LIB} />

@@ -1,0 +1,36 @@
+{
+  "name": "rmu",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Rul MarkUp (.rmu) — HTML-like templating language. Monorepo on Bun workspaces.",
+  "license": "MIT",
+  "author": "Rul991",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "rmu": "bun run packages/cli/src/index.ts",
+    "test": "bun test",
+    "test:core": "bun test packages/core",
+    "test:cli": "bun test packages/cli",
+    "test:lsp": "bun test packages/lsp",
+    "test:vscode": "bun test packages/vscode",
+    "test:watch": "bun test --watch",
+    "test:coverage": "bun test --coverage",
+    "test:grammar": "cd packages/vscode && bun run test:grammar",
+    "test:grammar:update": "cd packages/vscode && bun run test:grammar:update",
+    "test:e2e": "bun run scripts/build.ts && bun run packages/vscode/test/e2e/runTest.ts",
+    "bench": "bun run scripts/bench.ts",
+    "pack": "bun run scripts/pack.ts",
+    "build": "bun run scripts/build.ts",
+    "play": "bun run scripts/play.ts",
+    "smoke": "bun run scripts/smoke.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.1.14",
+    "@vscode/test-electron": "^4.0.0"
+  },
+  "engines": {
+    "bun": ">=1.1.0",
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "title": "rulmarkup",
+  "theme": "light",
+  "user": { "name": "Аня", "role": "editor", "admin": false },
+  "items": [
+    { "title": "первый", "done": true },
+    { "title": "второй", "done": false }
+  ],
+  "extraAttrs": { "data-build": "dev" }
+}

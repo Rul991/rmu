@@ -1,0 +1,6 @@
+<import path="./types-base.rmu" />
+<js>
+    function pickFire(emojies) {
+        return emojies.fire
+    }
+</js>

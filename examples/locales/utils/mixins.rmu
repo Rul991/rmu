@@ -1,0 +1,29 @@
+<import path="./functions.rmu"/>
+
+<mixin name="json" args="obj, space = 2">
+    <pre><code tg-language="json">#{JSON.stringify(obj, null, space)}</code></pre>
+</mixin>
+
+<mixin name="todo">
+    TODO
+</mixin>
+
+<mixin name="heading">
+    <h1><block/></h1>
+</mixin>
+
+<mixin name="layout">
+    <header><block name="header">default header</block></header>
+    <main><block/></main>
+</mixin>
+
+<mixin name="card" args="title, items = [], mod = ''">
+    <section class="card #{mod}">
+        <h2>#{emojify(title, "fire")}</h2>
+        <ul>
+            <each of={items} as="item">
+                <li>#{item}</li>
+            </each>
+        </ul>
+    </section>
+</mixin>

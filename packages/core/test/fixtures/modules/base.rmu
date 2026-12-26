@@ -1,0 +1,8 @@
+<js>
+    const A = 1
+    function helper(x) {
+        return x * 2
+    }
+</js>
+
+<mixin name="hello"><b>hello</b></mixin>

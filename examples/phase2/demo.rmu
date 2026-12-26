@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- rendered by @rmu/core (phase 2: no imports / mixins yet) -->
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <title>#{title}</title>
+    </head>
+    <body class="page #{theme}" data-role={user.role} {...extra}>
+        <js>
+            const greeting = `Привет, ${user.name}!`
+            let countdown = 3
+        </js>
+        <h1>!{greeting}</h1>
+        <p>Экранирование: #{user.bio}</p>
+        <if cond={user.admin}>
+            <p class="badge">admin</p>
+        </if>
+        <elif cond={user.role === "editor"}>
+            <p class="badge">editor</p>
+        </elif>
+        <else>
+            <p class="badge">guest</p>
+        </else>
+        <ul>
+            <each of={items} as="item">
+                <li class={["item", item.done && "is-done"]}>#{item.title}</li>
+            </each>
+        </ul>
+        <for init={let i = 0} cond={i < 2} inc={i++}>
+            <span>#{i}</span>
+        </for>
+        <while cond={countdown > 0}>
+            <js>countdown--</js>
+            <b>#{countdown}</b>
+        </while>
+        <button disabled={user.admin} hidden={false} data-count={items.length}>ok</button>
+        <input type="text" name="q" disabled>
+        <br>
+    </body>
+</html>

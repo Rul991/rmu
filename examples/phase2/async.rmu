@@ -1,0 +1,8 @@
+<js>
+    const rows = await Promise.resolve(["a", "b"])
+</js>
+<ul>
+    <each of={rows} as="row">
+        <li>#{row}</li>
+    </each>
+</ul>

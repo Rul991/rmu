@@ -1,0 +1,210 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Rul MarkUp",
+  "scopeName": "source.rmu",
+  "fileTypes": ["rmu"],
+  "patterns": [{ "include": "#body" }],
+  "repository": {
+    "body": {
+      "patterns": [
+        { "include": "#comment-html" },
+        { "include": "#comment-line" },
+        { "include": "#comment-block" },
+        { "include": "#doctype" },
+        { "include": "#js-block" },
+        { "include": "#construct-close" },
+        { "include": "#mixin-call-close" },
+        { "include": "#mixin-call" },
+        { "include": "#construct" },
+        { "include": "#tag-close" },
+        { "include": "#tag-open" },
+        { "include": "#interpolation" }
+      ]
+    },
+    "comment-line": {
+      "match": "^\\s*//.*$",
+      "name": "comment.line.double-slash.rmu"
+    },
+    "comment-block": {
+      "begin": "/\\*",
+      "end": "\\*/",
+      "name": "comment.block.rmu"
+    },
+    "comment-html": {
+      "begin": "<!--",
+      "end": "-->",
+      "name": "comment.block.html.rmu",
+      "beginCaptures": { "0": { "name": "punctuation.definition.comment.begin.rmu" } },
+      "endCaptures": { "0": { "name": "punctuation.definition.comment.end.rmu" } }
+    },
+    "doctype": {
+      "match": "<![^>]*>",
+      "name": "keyword.other.doctype.rmu"
+    },
+    "js-block": {
+      "begin": "(<)(js)(>)",
+      "end": "(</)(js)(>)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.rmu" },
+        "2": { "name": "keyword.control.js.rmu" },
+        "3": { "name": "punctuation.definition.tag.end.rmu" }
+      },
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.rmu" },
+        "2": { "name": "keyword.control.js.rmu" },
+        "3": { "name": "punctuation.definition.tag.end.rmu" }
+      },
+      "contentName": "meta.embedded.block.js",
+      "patterns": [{ "include": "source.js" }]
+    },
+    "construct": {
+      "begin": "(<)(if|elif|else|each|while|for|mixin|block|import)(?=[\\s/>])",
+      "end": "/?>",
+      "name": "meta.tag.construct.rmu",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.rmu" },
+        "2": { "name": "keyword.control.rmu" }
+      },
+      "endCaptures": { "0": { "name": "punctuation.definition.tag.end.rmu" } },
+      "patterns": [{ "include": "#attributes" }]
+    },
+    "construct-close": {
+      "match": "(</)(if|elif|else|each|while|for|mixin|block)(>)",
+      "captures": {
+        "1": { "name": "punctuation.definition.tag.begin.rmu" },
+        "2": { "name": "keyword.control.rmu" },
+        "3": { "name": "punctuation.definition.tag.end.rmu" }
+      }
+    },
+    "mixin-call": {
+      "begin": "(<)(\\+)([A-Za-z_$][A-Za-z0-9_$]*(?:\\.[A-Za-z_$][A-Za-z0-9_$]*)?)",
+      "end": "/?>",
+      "name": "meta.tag.mixin-call.rmu",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.rmu" },
+        "2": { "name": "keyword.operator.mixin.rmu" },
+        "3": { "name": "entity.name.function.mixin.rmu" }
+      },
+      "endCaptures": { "0": { "name": "punctuation.definition.tag.end.rmu" } },
+      "patterns": [{ "include": "#attributes" }]
+    },
+    "mixin-call-close": {
+      "match": "(</)(\\+)([A-Za-z_$][A-Za-z0-9_$.]*)(>)",
+      "captures": {
+        "1": { "name": "punctuation.definition.tag.begin.rmu" },
+        "2": { "name": "keyword.operator.mixin.rmu" },
+        "3": { "name": "entity.name.function.mixin.rmu" },
+        "4": { "name": "punctuation.definition.tag.end.rmu" }
+      }
+    },
+    "tag-open": {
+      "begin": "(<)([A-Za-z][A-Za-z0-9:._-]*)",
+      "end": "/?>",
+      "name": "meta.tag.rmu",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.rmu" },
+        "2": { "name": "entity.name.tag.html.rmu" }
+      },
+      "endCaptures": { "0": { "name": "punctuation.definition.tag.end.rmu" } },
+      "patterns": [{ "include": "#attributes" }]
+    },
+    "tag-close": {
+      "match": "(</)([A-Za-z][A-Za-z0-9:._-]*)(>)",
+      "captures": {
+        "1": { "name": "punctuation.definition.tag.begin.rmu" },
+        "2": { "name": "entity.name.tag.html.rmu" },
+        "3": { "name": "punctuation.definition.tag.end.rmu" }
+      }
+    },
+    "attributes": {
+      "patterns": [
+        { "include": "#attribute-spread" },
+        { "include": "#attribute-expr" },
+        { "include": "#attribute-string-double" },
+        { "include": "#attribute-string-single" },
+        { "include": "#attribute-unquoted" },
+        { "include": "#attribute-bare" }
+      ]
+    },
+    "attribute-spread": {
+      "begin": "(\\{)(\\.\\.\\.)",
+      "end": "\\}",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.expression.begin.rmu" },
+        "2": { "name": "keyword.operator.spread.js" }
+      },
+      "endCaptures": { "0": { "name": "punctuation.definition.expression.end.rmu" } },
+      "contentName": "meta.embedded.expression.js",
+      "patterns": [{ "include": "#expression" }]
+    },
+    "attribute-expr": {
+      "begin": "([A-Za-z_:][A-Za-z0-9_:.-]*)\\s*(=)\\s*(\\{)",
+      "end": "\\}",
+      "beginCaptures": {
+        "1": { "name": "entity.other.attribute-name.rmu" },
+        "2": { "name": "punctuation.separator.key-value.rmu" },
+        "3": { "name": "punctuation.definition.expression.begin.rmu" }
+      },
+      "endCaptures": { "0": { "name": "punctuation.definition.expression.end.rmu" } },
+      "contentName": "meta.embedded.expression.js",
+      "patterns": [{ "include": "#expression" }]
+    },
+    "attribute-string-double": {
+      "begin": "([A-Za-z_:][A-Za-z0-9_:.-]*)\\s*(=)\\s*(\")",
+      "end": "\"",
+      "beginCaptures": {
+        "1": { "name": "entity.other.attribute-name.rmu" },
+        "2": { "name": "punctuation.separator.key-value.rmu" },
+        "3": { "name": "punctuation.definition.string.begin.rmu" }
+      },
+      "endCaptures": { "0": { "name": "punctuation.definition.string.end.rmu" } },
+      "contentName": "string.quoted.double.rmu",
+      "patterns": [{ "include": "#interpolation" }]
+    },
+    "attribute-string-single": {
+      "begin": "([A-Za-z_:][A-Za-z0-9_:.-]*)\\s*(=)\\s*(')",
+      "end": "'",
+      "beginCaptures": {
+        "1": { "name": "entity.other.attribute-name.rmu" },
+        "2": { "name": "punctuation.separator.key-value.rmu" },
+        "3": { "name": "punctuation.definition.string.begin.rmu" }
+      },
+      "endCaptures": { "0": { "name": "punctuation.definition.string.end.rmu" } },
+      "contentName": "string.quoted.single.rmu",
+      "patterns": [{ "include": "#interpolation" }]
+    },
+    "attribute-unquoted": {
+      "match": "([A-Za-z_:][A-Za-z0-9_:.-]*)\\s*(=)\\s*([^\\s\"'<>{}]+)",
+      "captures": {
+        "1": { "name": "entity.other.attribute-name.rmu" },
+        "2": { "name": "punctuation.separator.key-value.rmu" },
+        "3": { "name": "string.unquoted.rmu" }
+      }
+    },
+    "attribute-bare": {
+      "match": "[A-Za-z_:][A-Za-z0-9_:.-]*",
+      "name": "entity.other.attribute-name.rmu"
+    },
+    "expression": {
+      "patterns": [
+        {
+          "begin": "\\{",
+          "end": "\\}",
+          "patterns": [{ "include": "#expression" }]
+        },
+        { "include": "source.js" }
+      ]
+    },
+    "interpolation": {
+      "begin": "([#!])(\\{)",
+      "end": "\\}",
+      "beginCaptures": {
+        "1": { "name": "keyword.operator.interpolation.rmu" },
+        "2": { "name": "punctuation.definition.interpolation.begin.rmu" }
+      },
+      "endCaptures": { "0": { "name": "punctuation.definition.interpolation.end.rmu" } },
+      "contentName": "meta.embedded.expression.js",
+      "patterns": [{ "include": "#expression" }]
+    }
+  }
+}

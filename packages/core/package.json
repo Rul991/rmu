@@ -1,0 +1,38 @@
+{
+  "name": "@rmu/core",
+  "version": "1.0.0",
+  "description": "Rul MarkUp (.rmu) compiler core: lexer, parser, resolver, codegen, runtime, formatter.",
+  "license": "MIT",
+  "author": "Rul991",
+  "keywords": [
+    "rmu",
+    "rulmarkup",
+    "template",
+    "compiler",
+    "html"
+  ],
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "bun": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "bun build ./src/index.ts --outdir ./dist --target node --format esm"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

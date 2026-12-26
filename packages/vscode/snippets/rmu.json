@@ -1,0 +1,91 @@
+{
+  "if": {
+    "prefix": "if",
+    "description": "<if cond={…}>…</if>",
+    "body": ["<if cond={${1:condition}}>", "\t$0", "</if>"]
+  },
+  "elif": {
+    "prefix": "elif",
+    "description": "<elif cond={…}>…</elif>",
+    "body": ["<elif cond={${1:condition}}>", "\t$0", "</elif>"]
+  },
+  "else": {
+    "prefix": "else",
+    "description": "<else>…</else>",
+    "body": ["<else>", "\t$0", "</else>"]
+  },
+  "each": {
+    "prefix": "each",
+    "description": "<each of={…} as=\"v\">…</each>",
+    "body": ["<each of={${1:items}} as=\"${2:el}\">", "\t$0", "</each>"]
+  },
+  "while": {
+    "prefix": "while",
+    "description": "<while cond={…}>…</while>",
+    "body": ["<while cond={${1:condition}}>", "\t$0", "</while>"]
+  },
+  "for": {
+    "prefix": "for",
+    "description": "<for init={…} cond={…} inc={…}>…</for>",
+    "body": [
+      "<for init={${1:let i = 0}} cond={${2:i < 10}} inc={${3:i++}}>",
+      "\t$0",
+      "</for>"
+    ]
+  },
+  "mixin": {
+    "prefix": "mixin",
+    "description": "declare a mixin",
+    "body": ["<mixin name=\"${1:name}\" args=\"${2:args}\">", "\t$0", "</mixin>"]
+  },
+  "call": {
+    "prefix": "call",
+    "description": "call a mixin",
+    "body": ["<+${1:name} ${2:arg}={${3:value}} />$0"]
+  },
+  "callblock": {
+    "prefix": "callblock",
+    "description": "call a mixin with a block",
+    "body": ["<+${1:name}>", "\t$0", "</+${1:name}>"]
+  },
+  "block": {
+    "prefix": "block",
+    "description": "named slot with fallback",
+    "body": ["<block name=\"${1:name}\">${2:fallback}</block>$0"]
+  },
+  "slot": {
+    "prefix": "slot",
+    "description": "default slot",
+    "body": ["<block />$0"]
+  },
+  "js": {
+    "prefix": "js",
+    "description": "inline JavaScript",
+    "body": ["<js>", "\t$0", "</js>"]
+  },
+  "import": {
+    "prefix": "import",
+    "description": "import symbols from another .rmu file",
+    "body": ["<import path=\"${1:./utils/mixins.rmu}\" />$0"]
+  },
+  "importns": {
+    "prefix": "importns",
+    "description": "namespace import",
+    "body": ["<import path=\"${1:./utils/mixins.rmu}\" as=\"${2:ns}\" />$0"]
+  },
+  "doctype": {
+    "prefix": "doctype",
+    "description": "HTML doctype",
+    "body": ["<!DOCTYPE html>", "$0"]
+  },
+  "interp": {
+    "prefix": "interp",
+    "description": "escaped interpolation",
+    "body": ["#{${1:expr}}$0"]
+  },
+  "raw": {
+    "prefix": "raw",
+    "description": "raw interpolation",
+    "body": ["!{${1:expr}}$0"]
+  }
+}

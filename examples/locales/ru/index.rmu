@@ -1,0 +1,29 @@
+<import path="/utils/mixins.rmu"/>
+<import path="/utils/functions.rmu" names="upper"/>
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <title>#{upper(title)}</title>
+    </head>
+    <body>
+        <js>
+            const items = ["первый", "второй", "третий"]
+        </js>
+        <+heading>#{emojify(title, "wave")}</+heading>
+        <if cond={items.length > 0}>
+            <ul>
+                <each of={items} as="item">
+                    <li>#{item}</li>
+                </each>
+            </ul>
+        </if>
+        <else>
+            <+todo/>
+        </else>
+        <+card title="Список" items={items} mod="is-compact"/>
+        <+json obj={{ items, EMOJIES }} space={4}/>
+        <+json obj={{ items, EMOJIES }} space={2}/>
+        <+card title="Список" items={items} mod={'is-compact'}/>
+    </body>
+</html>

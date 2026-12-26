@@ -1,0 +1,126 @@
+{
+  "name": "rulmarkup",
+  "displayName": "Rul MarkUp",
+  "description": "Language support for Rul MarkUp (.rmu): syntax highlighting, snippets, formatting, diagnostics, completion, hover and go-to-definition.",
+  "version": "1.0.0",
+  "publisher": "rul991",
+  "author": "Rul991",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#6C5CE7",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters",
+    "Snippets"
+  ],
+  "keywords": [
+    "rulmarkup",
+    "rmu",
+    "template",
+    "html"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:rmu"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "rmu",
+        "aliases": [
+          "Rul MarkUp",
+          "rulmarkup",
+          "rmu"
+        ],
+        "extensions": [
+          ".rmu"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./images/file-icon.svg",
+          "dark": "./images/file-icon.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "rmu",
+        "scopeName": "source.rmu",
+        "path": "./syntaxes/rmu.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.js": "javascript"
+        }
+      }
+    ],
+    "snippets": [
+      {
+        "language": "rmu",
+        "path": "./snippets/rmu.json"
+      }
+    ],
+    "configurationDefaults": {
+      "emmet.includeLanguages": {
+        "rmu": "html"
+      }
+    },
+    "configuration": {
+      "title": "Rul MarkUp",
+      "properties": {
+        "rulmarkup.autoCloseTags": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically insert the closing tag when `>` is typed."
+        },
+        "rulmarkup.root": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "markdownDescription": "Root folder for imports starting with `/`. When `null`, the nearest `rulmarkup.config.*` (or the file's directory) is used."
+        },
+        "rulmarkup.indent": {
+          "type": "number",
+          "default": 4,
+          "minimum": 0,
+          "maximum": 16,
+          "description": "Indentation width used by the formatter."
+        },
+        "rulmarkup.lineWidth": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 400,
+          "description": "Target line width for the formatter. Opening tags longer than this are wrapped one attribute per line."
+        },
+        "rulmarkup.typescript": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use the bundled TypeScript Language Service for completion, hover, definition and diagnostics inside <js> blocks and expressions ({} / #{} / !{})."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "bun run ../../scripts/build.ts --only vscode",
+    "check": "bun run ../../scripts/build.ts --only vscode --check",
+    "test": "bun test",
+    "test:grammar": "vscode-tmgrammar-snap -s source.rmu -g syntaxes/rmu.tmLanguage.json \"test/grammar/cases/*.rmu\"",
+    "test:grammar:update": "vscode-tmgrammar-snap -u -s source.rmu -g syntaxes/rmu.tmLanguage.json \"test/grammar/cases/*.rmu\"",
+    "vsix": "vsce package --no-dependencies --allow-missing-repository --out rulmarkup.vsix",
+    "vsix:pre": "bun run build && bun run vsix"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.26.0"
+  }
+}

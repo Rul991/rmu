@@ -1,0 +1,180 @@
+><import path="./utils/mixins.rmu" />
+#^ source.rmu meta.tag.construct.rmu punctuation.definition.tag.begin.rmu
+# ^^^^^^ source.rmu meta.tag.construct.rmu keyword.control.rmu
+#       ^ source.rmu meta.tag.construct.rmu
+#        ^^^^ source.rmu meta.tag.construct.rmu entity.other.attribute-name.rmu
+#            ^ source.rmu meta.tag.construct.rmu punctuation.separator.key-value.rmu
+#             ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.begin.rmu
+#              ^^^^^^^^^^^^^^^^^^ source.rmu meta.tag.construct.rmu string.quoted.double.rmu
+#                                ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.end.rmu
+#                                 ^ source.rmu meta.tag.construct.rmu
+#                                  ^^ source.rmu meta.tag.construct.rmu punctuation.definition.tag.end.rmu
+><import path="/utils/functions.rmu" as="fn" names="upper" reexport="false" />
+#^ source.rmu meta.tag.construct.rmu punctuation.definition.tag.begin.rmu
+# ^^^^^^ source.rmu meta.tag.construct.rmu keyword.control.rmu
+#       ^ source.rmu meta.tag.construct.rmu
+#        ^^^^ source.rmu meta.tag.construct.rmu entity.other.attribute-name.rmu
+#            ^ source.rmu meta.tag.construct.rmu punctuation.separator.key-value.rmu
+#             ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.begin.rmu
+#              ^^^^^^^^^^^^^^^^^^^^ source.rmu meta.tag.construct.rmu string.quoted.double.rmu
+#                                  ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.end.rmu
+#                                   ^ source.rmu meta.tag.construct.rmu
+#                                    ^^ source.rmu meta.tag.construct.rmu entity.other.attribute-name.rmu
+#                                      ^ source.rmu meta.tag.construct.rmu punctuation.separator.key-value.rmu
+#                                       ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.begin.rmu
+#                                        ^^ source.rmu meta.tag.construct.rmu string.quoted.double.rmu
+#                                          ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.end.rmu
+#                                           ^ source.rmu meta.tag.construct.rmu
+#                                            ^^^^^ source.rmu meta.tag.construct.rmu entity.other.attribute-name.rmu
+#                                                 ^ source.rmu meta.tag.construct.rmu punctuation.separator.key-value.rmu
+#                                                  ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.begin.rmu
+#                                                   ^^^^^ source.rmu meta.tag.construct.rmu string.quoted.double.rmu
+#                                                        ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.end.rmu
+#                                                         ^ source.rmu meta.tag.construct.rmu
+#                                                          ^^^^^^^^ source.rmu meta.tag.construct.rmu entity.other.attribute-name.rmu
+#                                                                  ^ source.rmu meta.tag.construct.rmu punctuation.separator.key-value.rmu
+#                                                                   ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.begin.rmu
+#                                                                    ^^^^^ source.rmu meta.tag.construct.rmu string.quoted.double.rmu
+#                                                                         ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.end.rmu
+#                                                                          ^ source.rmu meta.tag.construct.rmu
+#                                                                           ^^ source.rmu meta.tag.construct.rmu punctuation.definition.tag.end.rmu
+>
+><mixin name="json" args="obj, space = 2">
+#^ source.rmu meta.tag.construct.rmu punctuation.definition.tag.begin.rmu
+# ^^^^^ source.rmu meta.tag.construct.rmu keyword.control.rmu
+#      ^ source.rmu meta.tag.construct.rmu
+#       ^^^^ source.rmu meta.tag.construct.rmu entity.other.attribute-name.rmu
+#           ^ source.rmu meta.tag.construct.rmu punctuation.separator.key-value.rmu
+#            ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.begin.rmu
+#             ^^^^ source.rmu meta.tag.construct.rmu string.quoted.double.rmu
+#                 ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.end.rmu
+#                  ^ source.rmu meta.tag.construct.rmu
+#                   ^^^^ source.rmu meta.tag.construct.rmu entity.other.attribute-name.rmu
+#                       ^ source.rmu meta.tag.construct.rmu punctuation.separator.key-value.rmu
+#                        ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.begin.rmu
+#                         ^^^^^^^^^^^^^^ source.rmu meta.tag.construct.rmu string.quoted.double.rmu
+#                                       ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.end.rmu
+#                                        ^ source.rmu meta.tag.construct.rmu punctuation.definition.tag.end.rmu
+>    <pre><code tg-language="json">#{JSON.stringify(obj, null, space)}</code></pre>
+#^^^^ source.rmu
+#    ^ source.rmu meta.tag.rmu punctuation.definition.tag.begin.rmu
+#     ^^^ source.rmu meta.tag.rmu entity.name.tag.html.rmu
+#        ^ source.rmu meta.tag.rmu punctuation.definition.tag.end.rmu
+#         ^ source.rmu meta.tag.rmu punctuation.definition.tag.begin.rmu
+#          ^^^^ source.rmu meta.tag.rmu entity.name.tag.html.rmu
+#              ^ source.rmu meta.tag.rmu
+#               ^^^^^^^^^^^ source.rmu meta.tag.rmu entity.other.attribute-name.rmu
+#                          ^ source.rmu meta.tag.rmu punctuation.separator.key-value.rmu
+#                           ^ source.rmu meta.tag.rmu punctuation.definition.string.begin.rmu
+#                            ^^^^ source.rmu meta.tag.rmu string.quoted.double.rmu
+#                                ^ source.rmu meta.tag.rmu punctuation.definition.string.end.rmu
+#                                 ^ source.rmu meta.tag.rmu punctuation.definition.tag.end.rmu
+#                                  ^ source.rmu keyword.operator.interpolation.rmu
+#                                   ^ source.rmu punctuation.definition.interpolation.begin.rmu
+#                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.rmu meta.embedded.expression.js
+#                                                                    ^ source.rmu punctuation.definition.interpolation.end.rmu
+#                                                                     ^^ source.rmu punctuation.definition.tag.begin.rmu
+#                                                                       ^^^^ source.rmu entity.name.tag.html.rmu
+#                                                                           ^ source.rmu punctuation.definition.tag.end.rmu
+#                                                                            ^^ source.rmu punctuation.definition.tag.begin.rmu
+#                                                                              ^^^ source.rmu entity.name.tag.html.rmu
+#                                                                                 ^ source.rmu punctuation.definition.tag.end.rmu
+></mixin>
+#^^ source.rmu punctuation.definition.tag.begin.rmu
+#  ^^^^^ source.rmu keyword.control.rmu
+#       ^ source.rmu punctuation.definition.tag.end.rmu
+>
+><mixin name="layout">
+#^ source.rmu meta.tag.construct.rmu punctuation.definition.tag.begin.rmu
+# ^^^^^ source.rmu meta.tag.construct.rmu keyword.control.rmu
+#      ^ source.rmu meta.tag.construct.rmu
+#       ^^^^ source.rmu meta.tag.construct.rmu entity.other.attribute-name.rmu
+#           ^ source.rmu meta.tag.construct.rmu punctuation.separator.key-value.rmu
+#            ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.begin.rmu
+#             ^^^^^^ source.rmu meta.tag.construct.rmu string.quoted.double.rmu
+#                   ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.end.rmu
+#                    ^ source.rmu meta.tag.construct.rmu punctuation.definition.tag.end.rmu
+>    <header><block name="header">default</block></header>
+#^^^^ source.rmu
+#    ^ source.rmu meta.tag.rmu punctuation.definition.tag.begin.rmu
+#     ^^^^^^ source.rmu meta.tag.rmu entity.name.tag.html.rmu
+#           ^ source.rmu meta.tag.rmu punctuation.definition.tag.end.rmu
+#            ^ source.rmu meta.tag.construct.rmu punctuation.definition.tag.begin.rmu
+#             ^^^^^ source.rmu meta.tag.construct.rmu keyword.control.rmu
+#                  ^ source.rmu meta.tag.construct.rmu
+#                   ^^^^ source.rmu meta.tag.construct.rmu entity.other.attribute-name.rmu
+#                       ^ source.rmu meta.tag.construct.rmu punctuation.separator.key-value.rmu
+#                        ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.begin.rmu
+#                         ^^^^^^ source.rmu meta.tag.construct.rmu string.quoted.double.rmu
+#                               ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.end.rmu
+#                                ^ source.rmu meta.tag.construct.rmu punctuation.definition.tag.end.rmu
+#                                 ^^^^^^^ source.rmu
+#                                        ^^ source.rmu punctuation.definition.tag.begin.rmu
+#                                          ^^^^^ source.rmu keyword.control.rmu
+#                                               ^ source.rmu punctuation.definition.tag.end.rmu
+#                                                ^^ source.rmu punctuation.definition.tag.begin.rmu
+#                                                  ^^^^^^ source.rmu entity.name.tag.html.rmu
+#                                                        ^ source.rmu punctuation.definition.tag.end.rmu
+>    <main><block /></main>
+#^^^^ source.rmu
+#    ^ source.rmu meta.tag.rmu punctuation.definition.tag.begin.rmu
+#     ^^^^ source.rmu meta.tag.rmu entity.name.tag.html.rmu
+#         ^ source.rmu meta.tag.rmu punctuation.definition.tag.end.rmu
+#          ^ source.rmu meta.tag.construct.rmu punctuation.definition.tag.begin.rmu
+#           ^^^^^ source.rmu meta.tag.construct.rmu keyword.control.rmu
+#                ^ source.rmu meta.tag.construct.rmu
+#                 ^^ source.rmu meta.tag.construct.rmu punctuation.definition.tag.end.rmu
+#                   ^^ source.rmu punctuation.definition.tag.begin.rmu
+#                     ^^^^ source.rmu entity.name.tag.html.rmu
+#                         ^ source.rmu punctuation.definition.tag.end.rmu
+></mixin>
+#^^ source.rmu punctuation.definition.tag.begin.rmu
+#  ^^^^^ source.rmu keyword.control.rmu
+#       ^ source.rmu punctuation.definition.tag.end.rmu
+>
+><+json obj={data} space={4} />
+#^ source.rmu meta.tag.mixin-call.rmu punctuation.definition.tag.begin.rmu
+# ^ source.rmu meta.tag.mixin-call.rmu keyword.operator.mixin.rmu
+#  ^^^^ source.rmu meta.tag.mixin-call.rmu entity.name.function.mixin.rmu
+#      ^ source.rmu meta.tag.mixin-call.rmu
+#       ^^^ source.rmu meta.tag.mixin-call.rmu entity.other.attribute-name.rmu
+#          ^ source.rmu meta.tag.mixin-call.rmu punctuation.separator.key-value.rmu
+#           ^ source.rmu meta.tag.mixin-call.rmu punctuation.definition.expression.begin.rmu
+#            ^^^^ source.rmu meta.tag.mixin-call.rmu meta.embedded.expression.js
+#                ^ source.rmu meta.tag.mixin-call.rmu punctuation.definition.expression.end.rmu
+#                 ^ source.rmu meta.tag.mixin-call.rmu
+#                  ^^^^^ source.rmu meta.tag.mixin-call.rmu entity.other.attribute-name.rmu
+#                       ^ source.rmu meta.tag.mixin-call.rmu punctuation.separator.key-value.rmu
+#                        ^ source.rmu meta.tag.mixin-call.rmu punctuation.definition.expression.begin.rmu
+#                         ^ source.rmu meta.tag.mixin-call.rmu meta.embedded.expression.js
+#                          ^ source.rmu meta.tag.mixin-call.rmu punctuation.definition.expression.end.rmu
+#                           ^ source.rmu meta.tag.mixin-call.rmu
+#                            ^^ source.rmu meta.tag.mixin-call.rmu punctuation.definition.tag.end.rmu
+><+layout>
+#^ source.rmu meta.tag.mixin-call.rmu punctuation.definition.tag.begin.rmu
+# ^ source.rmu meta.tag.mixin-call.rmu keyword.operator.mixin.rmu
+#  ^^^^^^ source.rmu meta.tag.mixin-call.rmu entity.name.function.mixin.rmu
+#        ^ source.rmu meta.tag.mixin-call.rmu punctuation.definition.tag.end.rmu
+>    <block name="header">My header</block>
+#^^^^ source.rmu
+#    ^ source.rmu meta.tag.construct.rmu punctuation.definition.tag.begin.rmu
+#     ^^^^^ source.rmu meta.tag.construct.rmu keyword.control.rmu
+#          ^ source.rmu meta.tag.construct.rmu
+#           ^^^^ source.rmu meta.tag.construct.rmu entity.other.attribute-name.rmu
+#               ^ source.rmu meta.tag.construct.rmu punctuation.separator.key-value.rmu
+#                ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.begin.rmu
+#                 ^^^^^^ source.rmu meta.tag.construct.rmu string.quoted.double.rmu
+#                       ^ source.rmu meta.tag.construct.rmu punctuation.definition.string.end.rmu
+#                        ^ source.rmu meta.tag.construct.rmu punctuation.definition.tag.end.rmu
+#                         ^^^^^^^^^ source.rmu
+#                                  ^^ source.rmu punctuation.definition.tag.begin.rmu
+#                                    ^^^^^ source.rmu keyword.control.rmu
+#                                         ^ source.rmu punctuation.definition.tag.end.rmu
+>    main content
+#^^^^^^^^^^^^^^^^^ source.rmu
+></+layout>
+#^^ source.rmu punctuation.definition.tag.begin.rmu
+#  ^ source.rmu keyword.operator.mixin.rmu
+#   ^^^^^^ source.rmu entity.name.function.mixin.rmu
+#         ^ source.rmu punctuation.definition.tag.end.rmu
+>

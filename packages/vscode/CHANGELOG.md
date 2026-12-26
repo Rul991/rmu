@@ -1,0 +1,11 @@
+# Changelog
+
+## 1.0.0 — 2026-12-26
+
+First stable release.
+
+- Language support for `.rmu`: TextMate grammar, snippets, Emmet, language configuration, comment toggling, folding and dynamic closing-tag insertion.
+- Formatting through the bundled language server (`Shift+Alt+F`).
+- Live parse, semantic and TypeScript diagnostics, completion, hover and Go to Definition.
+- Mixin completion with required-argument and block scaffolds, plus TypeScript-powered completion, hover, definition and diagnostics inside `<js>` blocks and `{}` / `#{}` / `!{}` expressions.
+- Settings: `rulmarkup.autoCloseTags`, `rulmarkup.root`, `rulmarkup.indent`, `rulmarkup.lineWidth`, `rulmarkup.typescript`.

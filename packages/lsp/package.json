@@ -1,0 +1,43 @@
+{
+  "name": "@rmu/lsp",
+  "version": "1.0.0",
+  "description": "Rul MarkUp language server: diagnostics, completion, hover, definition and formatting.",
+  "license": "MIT",
+  "author": "Rul991",
+  "keywords": [
+    "rmu",
+    "rulmarkup",
+    "lsp",
+    "language-server"
+  ],
+  "main": "./src/server.ts",
+  "types": "./src/server.ts",
+  "exports": {
+    ".": {
+      "types": "./src/server.ts",
+      "bun": "./src/server.ts",
+      "default": "./dist/server.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@rmu/core": "1.0.0",
+    "typescript": "5.9.3",
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-textdocument": "^1.0.12"
+  },
+  "scripts": {
+    "build": "bun build ./src/server.ts --outdir ./dist --target node --format cjs --external vscode",
+    "check": "bun run ../../scripts/build.ts --check --only lsp",
+    "test": "bun test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

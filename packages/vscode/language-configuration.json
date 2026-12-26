@@ -1,0 +1,44 @@
+{
+  "comments": {
+    "lineComment": "//",
+    "blockComment": ["/*", "*/"]
+  },
+  "brackets": [
+    ["{", "}"],
+    ["(", ")"],
+    ["[", "]"]
+  ],
+  "autoClosingPairs": [
+    { "open": "{", "close": "}" },
+    { "open": "(", "close": ")" },
+    { "open": "[", "close": "]" },
+    { "open": "\"", "close": "\"", "notIn": ["string", "comment"] },
+    { "open": "'", "close": "'", "notIn": ["string", "comment"] }
+  ],
+  "surroundingPairs": [
+    ["<", ">"],
+    ["{", "}"],
+    ["(", ")"],
+    ["[", "]"],
+    ["\"", "\""],
+    ["'", "'"]
+  ],
+  "folding": {
+    "markers": {
+      "start": "^\\s*<(js|if|each|for|while|mixin)\\b",
+      "end": "^\\s*</(js|if|elif|else|each|for|while|mixin)>"
+    }
+  },
+  "indentationRules": {
+    "increaseIndentPattern": "<(?!area\\b|base\\b|br\\b|col\\b|embed\\b|hr\\b|img\\b|input\\b|link\\b|meta\\b|param\\b|source\\b|track\\b|wbr\\b)(\\+?[A-Za-z][A-Za-z0-9:.$_-]*)(\\s[^>]*[^/>])?>\\s*$",
+    "decreaseIndentPattern": "^\\s*</"
+  },
+  "onEnterRules": [
+    {
+      "beforeText": "<[A-Za-z][^>]*[^/>]>\\s*$",
+      "afterText": "^\\s*</",
+      "action": { "indent": "indentOutdent" }
+    }
+  ],
+  "wordPattern": "[A-Za-z_$][A-Za-z0-9_$-]*"
+}

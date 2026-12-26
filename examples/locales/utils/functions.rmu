@@ -1,0 +1,11 @@
+<import path="./emojies.rmu" />
+
+<js>
+    function emojify(text, key) {
+        return `${text} ${EMOJIES[key] ?? ""}`.trim()
+    }
+
+    function upper(text) {
+        return String(text).toUpperCase()
+    }
+</js>

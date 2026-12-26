@@ -1,0 +1,16 @@
+<mixin name="panel">
+    <section>
+        <b>hi</b>
+    </section>
+</mixin>
+
+<mixin name="title">
+    <h1>hi</h1>
+</mixin>
+
+<mixin name="code">
+    <pre>
+a
+b
+</pre>
+</mixin>

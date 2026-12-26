@@ -1,0 +1,2 @@
+<import path="./base.rmu" as="b" />
+<mixin name="showA"><u>#{b.A}</u></mixin>

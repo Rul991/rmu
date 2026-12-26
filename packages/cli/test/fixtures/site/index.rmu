@@ -1,0 +1,2 @@
+<import path="/parts/mixins.rmu" />
+<+hello />

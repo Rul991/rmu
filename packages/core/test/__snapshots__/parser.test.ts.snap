@@ -1,0 +1,868 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`parser: locations, walking, snapshots matches the kitchen-sink AST snapshot 1`] = `
+{
+  "children": [
+    {
+      "kind": "doctype",
+      "value": "<!DOCTYPE html>",
+    },
+    {
+      "kind": "text",
+      "parts": [
+        {
+          "kind": "text",
+          "value": 
+"
+
+"
+,
+        },
+      ],
+    },
+    {
+      "kind": "comment",
+      "value": " emitted comment ",
+    },
+    {
+      "kind": "text",
+      "parts": [
+        {
+          "kind": "text",
+          "value": 
+"
+"
+,
+        },
+      ],
+    },
+    {
+      "attrs": [
+        {
+          "kind": "static",
+          "name": "lang",
+          "value": "ru",
+        },
+      ],
+      "children": [
+        {
+          "kind": "text",
+          "parts": [
+            {
+              "kind": "text",
+              "value": 
+"
+    "
+,
+            },
+          ],
+        },
+        {
+          "attrs": [],
+          "children": [
+            {
+              "kind": "text",
+              "parts": [
+                {
+                  "kind": "text",
+                  "value": 
+"
+        "
+,
+                },
+              ],
+            },
+            {
+              "attrs": [
+                {
+                  "kind": "static",
+                  "name": "charset",
+                  "value": "utf-8",
+                },
+              ],
+              "kind": "voidTag",
+              "name": "meta",
+            },
+            {
+              "kind": "text",
+              "parts": [
+                {
+                  "kind": "text",
+                  "value": 
+"
+        "
+,
+                },
+              ],
+            },
+            {
+              "attrs": [],
+              "children": [
+                {
+                  "kind": "text",
+                  "parts": [
+                    {
+                      "escape": true,
+                      "expr": "title",
+                      "kind": "interp",
+                    },
+                  ],
+                },
+              ],
+              "kind": "tag",
+              "name": "title",
+              "selfClosing": false,
+            },
+            {
+              "kind": "text",
+              "parts": [
+                {
+                  "kind": "text",
+                  "value": 
+"
+        "
+,
+                },
+              ],
+            },
+            {
+              "attrs": [
+                {
+                  "kind": "static",
+                  "name": "rel",
+                  "value": "stylesheet",
+                },
+                {
+                  "kind": "static",
+                  "name": "href",
+                  "value": "/static/app.css",
+                },
+              ],
+              "kind": "voidTag",
+              "name": "link",
+            },
+            {
+              "kind": "text",
+              "parts": [
+                {
+                  "kind": "text",
+                  "value": 
+"
+    "
+,
+                },
+              ],
+            },
+          ],
+          "kind": "tag",
+          "name": "head",
+          "selfClosing": false,
+        },
+        {
+          "kind": "text",
+          "parts": [
+            {
+              "kind": "text",
+              "value": 
+"
+    "
+,
+            },
+          ],
+        },
+        {
+          "attrs": [
+            {
+              "kind": "interp",
+              "name": "class",
+              "parts": [
+                {
+                  "kind": "text",
+                  "value": "page ",
+                },
+                {
+                  "escape": true,
+                  "expr": "theme",
+                  "kind": "interp",
+                },
+              ],
+            },
+            {
+              "expr": "user.role",
+              "kind": "expr",
+              "name": "data-role",
+            },
+            {
+              "expr": "extraAttrs",
+              "kind": "spread",
+            },
+          ],
+          "children": [
+            {
+              "kind": "text",
+              "parts": [
+                {
+                  "kind": "text",
+                  "value": 
+"
+        "
+,
+                },
+              ],
+            },
+            {
+              "code": 
+"
+            const greeting = \`Привет, \${user.name}!\`
+            let total = 3
+        "
+,
+              "kind": "js",
+            },
+            {
+              "kind": "text",
+              "parts": [
+                {
+                  "kind": "text",
+                  "value": 
+"
+        "
+,
+                },
+              ],
+            },
+            {
+              "attrs": [],
+              "children": [
+                {
+                  "kind": "text",
+                  "parts": [
+                    {
+                      "escape": false,
+                      "expr": "greeting",
+                      "kind": "interp",
+                    },
+                  ],
+                },
+              ],
+              "kind": "tag",
+              "name": "h1",
+              "selfClosing": false,
+            },
+            {
+              "kind": "text",
+              "parts": [
+                {
+                  "kind": "text",
+                  "value": 
+"
+        "
+,
+                },
+              ],
+            },
+            {
+              "alternate": [
+                {
+                  "kind": "text",
+                  "parts": [
+                    {
+                      "kind": "text",
+                      "value": 
+"
+            "
+,
+                    },
+                  ],
+                },
+                {
+                  "attrs": [],
+                  "children": [
+                    {
+                      "kind": "text",
+                      "parts": [
+                        {
+                          "kind": "text",
+                          "value": "guest mode",
+                        },
+                      ],
+                    },
+                  ],
+                  "kind": "tag",
+                  "name": "p",
+                  "selfClosing": false,
+                },
+                {
+                  "kind": "text",
+                  "parts": [
+                    {
+                      "kind": "text",
+                      "value": 
+"
+        "
+,
+                    },
+                  ],
+                },
+              ],
+              "branches": [
+                {
+                  "body": [
+                    {
+                      "kind": "text",
+                      "parts": [
+                        {
+                          "kind": "text",
+                          "value": 
+"
+            "
+,
+                        },
+                      ],
+                    },
+                    {
+                      "attrs": [
+                        {
+                          "kind": "static",
+                          "name": "class",
+                          "value": "admin",
+                        },
+                      ],
+                      "children": [
+                        {
+                          "kind": "text",
+                          "parts": [
+                            {
+                              "kind": "text",
+                              "value": "admin mode",
+                            },
+                          ],
+                        },
+                      ],
+                      "kind": "tag",
+                      "name": "p",
+                      "selfClosing": false,
+                    },
+                    {
+                      "kind": "text",
+                      "parts": [
+                        {
+                          "kind": "text",
+                          "value": 
+"
+        "
+,
+                        },
+                      ],
+                    },
+                  ],
+                  "cond": "user.admin",
+                  "keyword": "if",
+                },
+                {
+                  "body": [
+                    {
+                      "kind": "text",
+                      "parts": [
+                        {
+                          "kind": "text",
+                          "value": 
+"
+            "
+,
+                        },
+                      ],
+                    },
+                    {
+                      "attrs": [],
+                      "children": [
+                        {
+                          "kind": "text",
+                          "parts": [
+                            {
+                              "kind": "text",
+                              "value": "editor mode",
+                            },
+                          ],
+                        },
+                      ],
+                      "kind": "tag",
+                      "name": "p",
+                      "selfClosing": false,
+                    },
+                    {
+                      "kind": "text",
+                      "parts": [
+                        {
+                          "kind": "text",
+                          "value": 
+"
+        "
+,
+                        },
+                      ],
+                    },
+                  ],
+                  "cond": "user.role === "editor"",
+                  "keyword": "elif",
+                },
+              ],
+              "kind": "if",
+            },
+            {
+              "kind": "text",
+              "parts": [
+                {
+                  "kind": "text",
+                  "value": 
+"
+        "
+,
+                },
+              ],
+            },
+            {
+              "attrs": [],
+              "children": [
+                {
+                  "kind": "text",
+                  "parts": [
+                    {
+                      "kind": "text",
+                      "value": 
+"
+            "
+,
+                    },
+                  ],
+                },
+                {
+                  "as": "item",
+                  "body": [
+                    {
+                      "kind": "text",
+                      "parts": [
+                        {
+                          "kind": "text",
+                          "value": 
+"
+                "
+,
+                        },
+                      ],
+                    },
+                    {
+                      "attrs": [
+                        {
+                          "expr": "["item", item.done && "is-done"]",
+                          "kind": "expr",
+                          "name": "class",
+                        },
+                      ],
+                      "children": [
+                        {
+                          "kind": "text",
+                          "parts": [
+                            {
+                              "escape": true,
+                              "expr": "item.title",
+                              "kind": "interp",
+                            },
+                          ],
+                        },
+                      ],
+                      "kind": "tag",
+                      "name": "li",
+                      "selfClosing": false,
+                    },
+                    {
+                      "kind": "text",
+                      "parts": [
+                        {
+                          "kind": "text",
+                          "value": 
+"
+            "
+,
+                        },
+                      ],
+                    },
+                  ],
+                  "kind": "each",
+                  "of": "items",
+                },
+                {
+                  "kind": "text",
+                  "parts": [
+                    {
+                      "kind": "text",
+                      "value": 
+"
+        "
+,
+                    },
+                  ],
+                },
+              ],
+              "kind": "tag",
+              "name": "ul",
+              "selfClosing": false,
+            },
+            {
+              "kind": "text",
+              "parts": [
+                {
+                  "kind": "text",
+                  "value": 
+"
+        "
+,
+                },
+              ],
+            },
+            {
+              "body": [
+                {
+                  "kind": "text",
+                  "parts": [
+                    {
+                      "kind": "text",
+                      "value": 
+"
+            "
+,
+                    },
+                  ],
+                },
+                {
+                  "attrs": [],
+                  "children": [
+                    {
+                      "kind": "text",
+                      "parts": [
+                        {
+                          "escape": true,
+                          "expr": "i",
+                          "kind": "interp",
+                        },
+                      ],
+                    },
+                  ],
+                  "kind": "tag",
+                  "name": "span",
+                  "selfClosing": false,
+                },
+                {
+                  "kind": "text",
+                  "parts": [
+                    {
+                      "kind": "text",
+                      "value": 
+"
+        "
+,
+                    },
+                  ],
+                },
+              ],
+              "cond": "i < 3",
+              "inc": "i++",
+              "init": "let i = 0",
+              "kind": "for",
+            },
+            {
+              "kind": "text",
+              "parts": [
+                {
+                  "kind": "text",
+                  "value": 
+"
+        "
+,
+                },
+              ],
+            },
+            {
+              "body": [
+                {
+                  "kind": "text",
+                  "parts": [
+                    {
+                      "kind": "text",
+                      "value": 
+"
+            "
+,
+                    },
+                  ],
+                },
+                {
+                  "code": "total--",
+                  "kind": "js",
+                },
+                {
+                  "kind": "text",
+                  "parts": [
+                    {
+                      "kind": "text",
+                      "value": 
+"
+        "
+,
+                    },
+                  ],
+                },
+              ],
+              "cond": "total > 0",
+              "kind": "while",
+            },
+            {
+              "kind": "text",
+              "parts": [
+                {
+                  "kind": "text",
+                  "value": 
+"
+        "
+,
+                },
+              ],
+            },
+            {
+              "args": [],
+              "body": [
+                {
+                  "kind": "text",
+                  "parts": [
+                    {
+                      "kind": "text",
+                      "value": 
+"
+            "
+,
+                    },
+                  ],
+                },
+                {
+                  "children": [
+                    {
+                      "kind": "text",
+                      "parts": [
+                        {
+                          "kind": "text",
+                          "value": "Заголовок",
+                        },
+                      ],
+                    },
+                  ],
+                  "kind": "block",
+                  "name": "header",
+                },
+                {
+                  "kind": "text",
+                  "parts": [
+                    {
+                      "kind": "text",
+                      "value": 
+"
+            "
+,
+                    },
+                  ],
+                },
+                {
+                  "attrs": [],
+                  "children": [
+                    {
+                      "kind": "text",
+                      "parts": [
+                        {
+                          "kind": "text",
+                          "value": "main content",
+                        },
+                      ],
+                    },
+                  ],
+                  "kind": "tag",
+                  "name": "p",
+                  "selfClosing": false,
+                },
+                {
+                  "kind": "text",
+                  "parts": [
+                    {
+                      "kind": "text",
+                      "value": 
+"
+        "
+,
+                    },
+                  ],
+                },
+              ],
+              "kind": "mixinCall",
+              "name": "layout",
+            },
+            {
+              "kind": "text",
+              "parts": [
+                {
+                  "kind": "text",
+                  "value": 
+"
+        "
+,
+                },
+              ],
+            },
+            {
+              "args": [],
+              "body": null,
+              "kind": "mixinCall",
+              "name": "todo",
+            },
+            {
+              "kind": "text",
+              "parts": [
+                {
+                  "kind": "text",
+                  "value": 
+"
+        "
+,
+                },
+              ],
+            },
+            {
+              "attrs": [
+                {
+                  "kind": "static",
+                  "name": "type",
+                  "value": "text",
+                },
+                {
+                  "kind": "static",
+                  "name": "name",
+                  "value": "q",
+                },
+                {
+                  "expr": "true",
+                  "kind": "expr",
+                  "name": "disabled",
+                },
+              ],
+              "kind": "voidTag",
+              "name": "input",
+            },
+            {
+              "kind": "text",
+              "parts": [
+                {
+                  "kind": "text",
+                  "value": 
+"
+        "
+,
+                },
+              ],
+            },
+            {
+              "attrs": [],
+              "kind": "voidTag",
+              "name": "br",
+            },
+            {
+              "kind": "text",
+              "parts": [
+                {
+                  "kind": "text",
+                  "value": 
+"
+        "
+,
+                },
+              ],
+            },
+            {
+              "attrs": [],
+              "children": [
+                {
+                  "kind": "text",
+                  "parts": [
+                    {
+                      "kind": "text",
+                      "value": 
+"
+            const ok = 1 < 2 && ""
+,
+                    },
+                    {
+                      "escape": true,
+                      "expr": "theme",
+                      "kind": "interp",
+                    },
+                    {
+                      "kind": "text",
+                      "value": 
+"" !== ""
+        "
+,
+                    },
+                  ],
+                },
+              ],
+              "kind": "tag",
+              "name": "script",
+              "selfClosing": false,
+            },
+            {
+              "kind": "text",
+              "parts": [
+                {
+                  "kind": "text",
+                  "value": 
+"
+    "
+,
+                },
+              ],
+            },
+          ],
+          "kind": "tag",
+          "name": "body",
+          "selfClosing": false,
+        },
+        {
+          "kind": "text",
+          "parts": [
+            {
+              "kind": "text",
+              "value": 
+"
+"
+,
+            },
+          ],
+        },
+      ],
+      "kind": "tag",
+      "name": "html",
+      "selfClosing": false,
+    },
+    {
+      "kind": "text",
+      "parts": [
+        {
+          "kind": "text",
+          "value": 
+"
+"
+,
+        },
+      ],
+    },
+  ],
+  "file": "kitchen-sink.rmu",
+  "kind": "program",
+}
+`;

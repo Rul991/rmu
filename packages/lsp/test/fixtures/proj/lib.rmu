@@ -1,0 +1,6 @@
+<js>
+const LIB = 7
+</js>
+<mixin name="greet" args="who">
+<b>hi #{who}</b>
+</mixin>

@@ -1,0 +1,15 @@
+{
+  "title": "rmu demo",
+  "theme": "light",
+  "user": {
+    "name": "Аня",
+    "role": "editor",
+    "admin": false,
+    "bio": "<b>hello</b> & co"
+  },
+  "items": [
+    { "title": "первый", "done": true },
+    { "title": "второй", "done": false }
+  ],
+  "extra": { "data-build": "dev", "data-debug": true, "data-off": false }
+}

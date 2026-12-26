@@ -1,0 +1,4 @@
+<import path="./base.rmu" reexport="false" />
+<js>
+    const C = 3
+</js>

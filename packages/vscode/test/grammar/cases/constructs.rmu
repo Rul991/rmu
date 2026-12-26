@@ -1,0 +1,18 @@
+<if cond={a >= 10}>
+    <b>big</b>
+</if>
+<elif cond={a > 5}>
+    <i>mid</i>
+</elif>
+<else>
+    small
+</else>
+<each of={items} as="v">
+    <li>#{v}</li>
+</each>
+<while cond={i != 0}>
+    <js>i--</js>
+</while>
+<for init={let i = 0} cond={i < 10} inc={i++}>
+    <span>#{i}</span>
+</for>

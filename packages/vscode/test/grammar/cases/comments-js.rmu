@@ -1,0 +1,12 @@
+// silent line comment
+/* silent
+   block comment */
+<!-- emitted comment with #{literal} braces -->
+<js>
+    const a = 10
+    const text = `hello ${a}`
+    for (const v of arr) {
+        console.log(v)
+    }
+</js>
+<p>Hello, #{user.name}! !{user.bioHtml}</p>

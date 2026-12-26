@@ -1,0 +1,1 @@
+<mixin name="layout"><header><block name="header">default header</block></header><main><block /></main></mixin>

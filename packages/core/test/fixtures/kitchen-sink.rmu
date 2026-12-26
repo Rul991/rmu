@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+// silent line comment — stripped
+/* silent block comment — stripped */
+<!-- emitted comment -->
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <title>#{title}</title>
+        <link rel="stylesheet" href="/static/app.css">
+    </head>
+    <body class="page #{theme}" data-role={user.role} {...extraAttrs}>
+        <js>
+            const greeting = `Привет, ${user.name}!`
+            let total = 3
+        </js>
+        <h1>!{greeting}</h1>
+        <if cond={user.admin}>
+            <p class="admin">admin mode</p>
+        </if>
+        <elif cond={user.role === "editor"}>
+            <p>editor mode</p>
+        </elif>
+        <else>
+            <p>guest mode</p>
+        </else>
+        <ul>
+            <each of={items} as="item">
+                <li class={["item", item.done && "is-done"]}>#{item.title}</li>
+            </each>
+        </ul>
+        <for init={let i = 0} cond={i < 3} inc={i++}>
+            <span>#{i}</span>
+        </for>
+        <while cond={total > 0}>
+            <js>total--</js>
+        </while>
+        <+layout>
+            <block name="header">Заголовок</block>
+            <p>main content</p>
+        </+layout>
+        <+todo />
+        <input type="text" name="q" disabled>
+        <br>
+        <script>
+            const ok = 1 < 2 && "#{theme}" !== ""
+        </script>
+    </body>
+</html>

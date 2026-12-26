@@ -1,0 +1,4 @@
+# Bun configuration (SPEC.md §11)
+[test]
+root = "."
+# coverage run: bun test --coverage

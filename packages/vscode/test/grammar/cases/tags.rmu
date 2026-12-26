@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <title>#{title}</title>
+    </head>
+    <body class="page #{theme}" data-id={user.id} {...attrs}>
+        <img src="a.png" alt='a'>
+        <br>
+        <input type=text name="q" disabled>
+        <div class={["card", active && "is-active"]}>text</div>
+    </body>
+</html>

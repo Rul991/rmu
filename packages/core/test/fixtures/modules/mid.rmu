@@ -1,0 +1,5 @@
+<import path="./base.rmu" />
+<js>
+    const B = A + 1
+</js>
+<mixin name="twice" args="x"><i>#{helper(x)}</i></mixin>
