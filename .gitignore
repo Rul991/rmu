@@ -11,8 +11,3 @@ qwen.json
 *.vsix
 release/
 *.tgz
-/docs/SPEC.md
-/docs/publishing.md
-/docs/development.md
-/docs/decisions.md
-/docs/architecture.md
