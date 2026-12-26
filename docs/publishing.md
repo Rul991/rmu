@@ -58,7 +58,9 @@ npm publish release/rulmarkup-cli-1.0.0.tgz --access public
 npm publish release/rulmarkup-lsp-1.0.0.tgz --access public
 ```
 
-The packages must include a `repository.url` in `package.json` that exactly matches the GitHub repository (`https://github.com/<owner>/<repo>.git`). npm compares this field during OIDC publishing. Fill it in `packages/core/package.json`, `packages/cli/package.json` and `packages/lsp/package.json` before running `bun run pack`.
+The packages already declare `repository.url` as `https://github.com/Rul991/rmu.git`, which matches the GitHub repository required by npm OIDC publishing.
+
+The tag workflow skips any `@rulmarkup/*` version that already exists in the registry, so pushing `v1.0.0` after this bootstrap will not try to publish `1.0.0` twice.
 
 After the first publish, open each package on npmjs.com, go to **Settings → Trusted publishing**, choose **GitHub Actions**, and enter:
 
@@ -103,10 +105,10 @@ code --uninstall-extension rul991.rulmarkup
 
 ## 5. GitHub release
 
-Create a git remote if needed, push `main`, and push the release tag:
+Create the `Rul991/rmu` repository on GitHub, then push `main` and the release tag. The `origin` remote is already set in this checkout:
 
 ```bash
-git remote add origin <repository-url>   # once, if needed
+git remote add origin https://github.com/Rul991/rmu.git   # once, if needed
 git push -u origin main
 git tag v1.0.0
 git push origin v1.0.0

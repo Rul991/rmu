@@ -6,6 +6,15 @@
   "publisher": "rul991",
   "author": "Rul991",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rul991/rmu.git",
+    "directory": "packages/vscode"
+  },
+  "homepage": "https://github.com/Rul991/rmu#readme",
+  "bugs": {
+    "url": "https://github.com/Rul991/rmu/issues"
+  },
   "icon": "images/icon.png",
   "galleryBanner": {
     "color": "#6C5CE7",

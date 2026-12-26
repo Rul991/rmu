@@ -60,8 +60,14 @@ jobs:
         run: npm --version
       - name: Publish @rulmarkup/core, @rulmarkup/cli, @rulmarkup/lsp
         run: |
+          version="${GITHUB_REF_NAME#v}"
           for pkg in core cli lsp; do
-            npm publish "release/rulmarkup-${pkg}-"*.tgz --access public
+            name="@rulmarkup/${pkg}"
+            if npm view "${name}@${version}" version >/dev/null 2>&1; then
+              echo "${name}@${version} already exists; skipping"
+              continue
+            fi
+            npm publish "release/rulmarkup-${pkg}-${version}.tgz" --access public
           done
 
   publish-vscode:
